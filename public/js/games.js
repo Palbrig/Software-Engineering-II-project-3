@@ -48,5 +48,14 @@ export const games = [
     controls: "Choose Easy, Medium, or Hard and 1-3 starting lives. Use Left/Right or A/D to move, Space or click to launch, P to pause, R to restart, and M to return to the menu.",
     rules: "Bounce the ball with the paddle and destroy bricks to score points. Missing the ball costs one heart. Clear every brick to win.",
     scoring: "Bricks award points based on their row. Higher bricks are worth more points, and clearing all bricks wins the game."
+  },
+  {
+    id: "2048",
+    title: "2048",
+    description: "",
+    goal: "",
+    controls: "",
+    rules: "",
+    scoring: ""
   }
 ];
