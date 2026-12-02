@@ -42,15 +42,6 @@ export const games = [
   },
   {
     id: "breakout",
-    title: "Break Out",
-    description: "",
-    goal: "",
-    controls: "",
-    rules: ""
-  }
-    ,
-  {
-    id: "breakout",
     title: "Breakout",
     description: "Destroy every brick with three difficulty modes and customizable starting lives.",
     goal: "Clear every brick before you run out of lives.",
