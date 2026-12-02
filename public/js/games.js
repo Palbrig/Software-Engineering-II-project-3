@@ -40,4 +40,13 @@ export const games = [
     controls: "Select a difficulty level, click an empty cell, and enter a number from 1 to 9. Use the New Game button to start another puzzle and the Check Answer button to check your solution.",
     rules: "Fill every row, column, and 3x3 box with the numbers 1 through 9 without repeating any number. The puzzle is complete when all cells are filled correctly."
   }
+    ,
+  {
+    id: "breakout",
+    title: "Breakout",
+    description: "Destroy every brick with three difficulty modes and customizable starting lives.",
+    goal: "Clear every brick before you run out of lives.",
+    controls: "Choose Easy, Medium, or Hard and 1-3 starting lives. Use Left/Right or A/D to move, Space or click to launch, P to pause, R to restart, and M to return to the menu.",
+    rules: "Bounce the ball with the paddle and destroy bricks to score points. Missing the ball costs one heart. Clear every brick to win."
+  }
 ];
