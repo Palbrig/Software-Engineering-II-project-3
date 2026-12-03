@@ -1,6 +1,11 @@
 import { Minesweeper } from './engine.mjs';
 const game=new Minesweeper(), board=document.querySelector('#board');
 const status=document.querySelector('#status'), mode=document.querySelector('#mode');
+// ==================================================================
+// edited by parker
+// changing to update the leaderboard
+// ==================================================================
+let startedAt = null, submitted = false;
 let flagMode=false;
 const buttons=[];
 function label(text){const el=document.createElement('span');el.className='label';el.textContent=text;board.append(el);}
@@ -25,6 +30,15 @@ for(let y=0;y<10;y++) {
   }
 }
 function render(){
+  // ==================================================================
+  // edited by parker
+  // changing to update the leaderboard
+  // ==================================================================
+  if (game.started && startedAt === null) startedAt = performance.now();
+  if (game.status === "won" && !submitted) {
+    submitted = true;
+    window.arcadeResult("minesweeper", Math.max(1, Math.ceil((performance.now() - startedAt) / 1000)));
+  }
   game.cells.forEach((c,i)=>{
     const file=c.state===-1?'block':c.state===-2?'flag':c.state===-3?'bomb':c.state===0?'blankblock':`block${c.state}`;
     buttons[i].firstChild.src=`./assets/${file}.png`;
@@ -34,7 +48,11 @@ function render(){
   document.querySelector('#counter').textContent=`Flags: ${game.cells.filter(c=>c.state===-2).length} / 10`;
   status.textContent={ready:'Choose a square. Your first reveal is safe.',playing:'Clear every safe square. Flag suspected mines.',won:'You win! All safe squares cleared. Press R to restart.',lost:'You hit a mine. Press R or New game to try again.'}[game.status];
 }
-function reset(){game.reset();flagMode=false;mode.setAttribute('aria-pressed','false');mode.textContent='Flag mode: off';render();}
+// ==================================================================
+// edited by parker
+// changing to update the leaderboard
+// ==================================================================
+function reset(){startedAt=null;submitted=false;game.reset();flagMode=false;mode.setAttribute('aria-pressed','false');mode.textContent='Flag mode: off';render();}
 mode.addEventListener('click',()=>{flagMode=!flagMode;mode.setAttribute('aria-pressed',String(flagMode));mode.textContent=`Flag mode: ${flagMode?'on':'off'}`;});
 document.querySelector('#restart').addEventListener('click',reset);
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)reset();});

@@ -217,6 +217,11 @@ function displayBoard() {
 }
 
 // Start a new game.
+// ==================================================================
+// edited by parker
+// changing to update the leaderboard
+// ==================================================================
+let startedAt, activeDifficulty, submitted;
 function newGame() {
     messageElement.textContent = "Generating puzzle...";
 
@@ -228,6 +233,13 @@ function newGame() {
             difficultyElement.value
         );
 
+        // ==================================================================
+        // edited by parker
+        // changing to update the leaderboard
+        // ==================================================================
+        activeDifficulty = difficultyElement.value;
+        startedAt = performance.now();
+        submitted = false;
         displayBoard();
         messageElement.textContent = "Good luck!";
     }, 0);
@@ -258,6 +270,14 @@ function checkAnswer() {
         messageElement.textContent =
             "Please fill in all empty cells.";
     } else if (correct) {
+        // ==================================================================
+        // edited by parker
+        // changing to update the leaderboard
+        // ==================================================================
+        if (!submitted) {
+            submitted = true;
+            window.arcadeResult("sudoku-" + activeDifficulty, Math.max(1, Math.ceil((performance.now() - startedAt) / 1000)));
+        }
         messageElement.textContent =
             "Congratulations! You solved the Sudoku!";
     } else {

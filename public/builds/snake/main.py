@@ -74,6 +74,17 @@ play_button = pygame.Rect(
 # GAME STATE HELPERS
 # --------------------------------------------------
 
+# ==================================================================
+# edited by parker
+# changing to update the leaderboard
+# ==================================================================
+def report_result(board, score):
+    import sys
+    if sys.platform == "emscripten":
+        import platform
+        platform.window.arcadeResult(board, int(score))
+
+
 def random_food(snake):
     """Choose a playable grid position not occupied by the snake."""
 
@@ -797,6 +808,11 @@ async def main():
                     new_best = False
 
                 state = "game_over"
+                # ==================================================================
+                # edited by parker
+                # changing to update the leaderboard
+                # ==================================================================
+                report_result("snake", score)
 
             else:
 

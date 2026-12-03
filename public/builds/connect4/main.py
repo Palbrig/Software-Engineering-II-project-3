@@ -109,6 +109,17 @@ cpu_button = pygame.Rect(
 # BOARD LOGIC
 # --------------------------------------------------
 
+# ==================================================================
+# edited by parker
+# changing to update the leaderboard
+# ==================================================================
+def report_result(board, score):
+    import sys
+    if sys.platform == "emscripten":
+        import platform
+        platform.window.arcadeResult(board, int(score))
+
+
 def new_board():
     """Board is a list of rows; row 0 is the TOP row."""
 
@@ -749,6 +760,12 @@ async def main():
 
                 if cells:
                     winner = turn
+                    # ==================================================================
+                    # edited by parker
+                    # changing to update the leaderboard
+                    # ==================================================================
+                    if vs_cpu and turn == RED:
+                        report_result("connect4", sum(row.count(RED) for row in board))
                     win_cells = cells
                     tally[turn] += 1
                     state = "game_over"

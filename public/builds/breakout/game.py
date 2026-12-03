@@ -9,6 +9,17 @@ from settings import (
     COLS, BRICK_GAP, BRICK_H, BRICK_TOP, BRICK_SIDE, BRICK_W
 )
 
+# ==================================================================
+# edited by parker
+# changing to update the leaderboard
+# ==================================================================
+def report_result(board, score):
+    import sys
+    if sys.platform == "emscripten":
+        import platform
+        platform.window.arcadeResult(board, int(score))
+
+
 def clamp(v, lo, hi):
     return max(lo, min(hi, v))
 
@@ -136,12 +147,22 @@ class BreakoutGame:
 
             if not self.bricks:
                 self.won = True
+                # ==================================================================
+                # edited by parker
+                # changing to update the leaderboard
+                # ==================================================================
+                report_result(f"breakout-{self.difficulty.lower()}-{self.selected_lives}", self.score)
                 self.running = False
 
         if self.ball.top > HEIGHT:
             self.lives -= 1
             if self.lives <= 0:
                 self.lost = True
+                # ==================================================================
+                # edited by parker
+                # changing to update the leaderboard
+                # ==================================================================
+                report_result(f"breakout-{self.difficulty.lower()}-{self.selected_lives}", self.score)
                 self.running = False
             else:
                 self.running = False

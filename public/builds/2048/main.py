@@ -103,6 +103,17 @@ new_game_button = pygame.Rect(WIDTH - 22 - 140, 100, 140, 40)
 # BEST SCORE (browser localStorage when running in pygbag)
 # --------------------------------------------------
 
+# ==================================================================
+# edited by parker
+# changing to update the leaderboard
+# ==================================================================
+def report_result(board, score):
+    import sys
+    if sys.platform == "emscripten":
+        import platform
+        platform.window.arcadeResult(board, int(score))
+
+
 def load_best():
     if sys.platform == "emscripten":
         try:
@@ -534,8 +545,18 @@ async def main():
 
         if not keep_going and has_tile(grid, WIN_VALUE):
             set_state("won")
+            # ==================================================================
+            # edited by parker
+            # changing to update the leaderboard
+            # ==================================================================
+            report_result("2048", score)
         elif not can_move(grid):
             set_state("over")
+            # ==================================================================
+            # edited by parker
+            # changing to update the leaderboard
+            # ==================================================================
+            report_result("2048", score)
 
     def do_undo():
         nonlocal grid, score, anim, pending, undo
