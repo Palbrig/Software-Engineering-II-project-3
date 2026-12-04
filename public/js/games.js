@@ -61,9 +61,9 @@ export const games = [
   {
    id: "BlackJack",
    title:"BlackJack",
-   description: "A simple card game where you and the dealer try to draw a hand worth as close to 21 as possible without going above."
-   goal: "Place your bets and see how much money you can acumulate."
-   controls: "Use the onscreen buttons, 'hit' makes you draw a card and 'stand' passes your turn over to the dealer, letting them play their hand."
+   description: "A simple card game where you and the dealer try to draw a hand worth as close to 21 as possible without going above.",
+   goal: "Place your bets and see how much money you can acumulate.",
+   controls: "Use the onscreen buttons, 'hit' makes you draw a card and 'stand' passes your turn over to the dealer, letting them play their hand.",
    scoring: "Your money is your score, hands you lose subtract your bet from your score while hands you win add said bet to your score."
 }
 ];
