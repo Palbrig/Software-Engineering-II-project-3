@@ -59,7 +59,7 @@ export const games = [
     scoring: "Each merge adds the new tile's value to your score (for example, merging two 64s into a 128 earns 128 points). Your best score is saved in the browser and shown next to your current score."
   },
   {
-   id: "BlackJack",
+   id: "blackJack",
    title:"BlackJack",
    description: "A simple card game where you and the dealer try to draw a hand worth as close to 21 as possible without going above.",
    goal: "Place your bets and see how much money you can acumulate.",
