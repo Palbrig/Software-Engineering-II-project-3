@@ -52,10 +52,18 @@ export const games = [
   {
     id: "2048",
     title: "2048",
-    description: "",
-    goal: "",
-    controls: "",
-    rules: "",
-    scoring: ""
-  }
+    description: "A sliding-tile puzzle on a 4x4 grid. Slide numbered tiles around the board, and when two tiles with the same number touch, they merge into one tile with double the value.",
+    goal: "Merge tiles until you make the 2048 tile. After you win, you can keep playing for a higher score until the board fills up and no moves are left.",
+    controls: "Arrow keys or WASD to slide the tiles. On touch screens or with a mouse, swipe or drag in a direction. U (or Backspace / Z) undoes your last move, and N or the New Game button starts over. After reaching 2048, press Enter, Space or click to keep going.",
+    rules: "Each move slides every tile as far as it can go in the chosen direction. Two tiles with the same number merge when they collide, and a tile can only merge once per move. After every move that changes the board, a new tile (2, or sometimes 4) appears in a random empty cell. The game ends when the board is full and no two neighboring tiles match.",
+    scoring: "Each merge adds the new tile's value to your score (for example, merging two 64s into a 128 earns 128 points). Your best score is saved in the browser and shown next to your current score."
+  },
+  {
+   id: "BlackJack",
+   title:"BlackJack",
+   description: "A simple card game where you and the dealer try to draw a hand worth as close to 21 as possible without going above."
+   goal: "Place your bets and see how much money you can acumulate."
+   controls: "Use the onscreen buttons, 'hit' makes you draw a card and 'stand' passes your turn over to the dealer, letting them play their hand."
+   scoring: "Your money is your score, hands you lose subtract your bet from your score while hands you win add said bet to your score."
+}
 ];
